@@ -7,6 +7,10 @@ stages:
       hash: md5
       md5: dd10c401f2f98578a5266a3d9b82fac8
       size: 268259
+    - path: reports/validation.json
+      hash: md5
+      md5: 02e945db3d385fb0bb2161aa7507dd60
+      size: 110
     - path: src/prepare.py
       hash: md5
       md5: a55c2146cf63e1c68c02fbff7d9682dc
@@ -24,3 +28,23 @@ stages:
       hash: md5
       md5: 36c6909bed42d41fee8ca5354e8c5afc
       size: 214744
+  validate:
+    cmd: python -m src.validate data/raw/churn.csv
+    deps:
+    - path: contracts/churn_contract.yaml
+      hash: md5
+      md5: 24d46bfcfbca62a63ada3f3333a31f04
+      size: 984
+    - path: data/raw/churn.csv
+      hash: md5
+      md5: dd10c401f2f98578a5266a3d9b82fac8
+      size: 268259
+    - path: src/validate.py
+      hash: md5
+      md5: ec753082c1cf51b9ad42431e73b7d715
+      size: 3768
+    outs:
+    - path: reports/validation.json
+      hash: md5
+      md5: 02e945db3d385fb0bb2161aa7507dd60
+      size: 110
